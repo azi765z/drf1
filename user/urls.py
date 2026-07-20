@@ -1,11 +1,18 @@
 from rest_framework.routers import DefaultRouter
-from .views import USerView
-from user import views
+from . import views
+from django.urls import path
 
-router=DefaultRouter()
+urlpatterns = [
+    path('users/',views.users_listview),
+    path('users/create/',views.users_create),
+    path('users/<int:pk>/',views.users_detail),
+    path('users/<int:pk>/update/',views.users_update),
+    path('users/<int:pk>/delete/',views.users_delete),
+    path('users/<int:pk>/patch/',views.users_patch)
 
-router.register('user',views.USerView)
+]
 
-urlpatterns = router.urls
+
+
     
 
